@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cipher Club</title>
+    <link rel="stylesheet" type="text/css" href="style.css">
+    <script src="script.js"></script>
+</head>
+<body>
+    <header>
+        <img src="images/logo.svg" alt="Cipher Club logo: a cipher disk with the letter C">
+        <span id="site-name">Cipher Club</span>
+    </header>
+
+    <!-- The links with # lead to pages that are built in the final project -->
+    <nav>
+        <ul>
+            <li><a href="index.html" class="current">Home</a></li>
+            <li><a href="#">Puzzles</a></li>
+            <li><a href="#">Post a puzzle</a></li>
+            <li><a href="#">Cipher tool</a></li>
+            <li><a href="#">Learn</a></li>
+            <li><a href="#">Join</a></li>
+            <li><a href="tomer.html">About</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <div class="row">
+            <div class="col-5 col-m-6">
+                <figure>
+                    <img class="framed" src="images/cipher_disk.jpg" alt="A brass cipher disk: two rings of letters that turn against each other">
+                    <figcaption>A brass cipher disk. Photo: Hubert Berberich, public domain, from
+                        <a href="https://commons.wikimedia.org/wiki/File:CipherDisk2000.jpg">Wikimedia Commons</a>.</figcaption>
+                </figure>
+            </div>
+            <div class="col-7 col-m-6">
+                <h1>Hide a message. Solve a message.</h1>
+                <p>A classical cipher hides a message by changing its letters by a rule, simple enough to do by hand.
+                    Cipher Club keeps puzzles made with three of them in one place: Caesar, Atbash and Vigenère.</p>
+                <p>A member posts an encrypted message with a hint.
+                    A visitor picks a puzzle, tries an answer and sees right away whether it is correct.</p>
+                <p>The puzzle pages are still being built. Until then, try the Caesar cipher below.</p>
+            </div>
+        </div>
+
+        <section class="box">
+            <h2>Try a cipher</h2>
+            <p>The Caesar cipher moves every letter the same number of places down the alphabet.
+                With a shift of 3, <span class="cipher-text">HELLO</span> becomes <span class="cipher-text">KHOOR</span>.</p>
+            <!-- return false keeps the page from loading again when the form is sent -->
+            <form onsubmit="encryptText(); return false;">
+                <label for="plain-text">Your message</label>
+                <input type="text" id="plain-text" placeholder="HELLO">
+                <label for="shift">Shift (1 to 25)</label>
+                <input type="number" id="shift" min="1" max="25" value="3" required>
+                <button type="submit">Encrypt</button>
+            </form>
+            <p id="cipher-result" class="cipher-text"></p>
+        </section>
+    </main>
+
+    <footer>
+        <p>Contact us: <a href="mailto:tomerm27@gmail.com">tomerm27@gmail.com</a></p>
+        <p>Code: <a href="https://github.com/tomer-cs2019/ISEW-ciphers-club">github.com/tomer-cs2019/ISEW-ciphers-club</a></p>
+    </footer>
+</body>
+</html>
