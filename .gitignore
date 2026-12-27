@@ -1,0 +1,3 @@
+# real credentials stay local (see site/config.example.php when PHP starts)
+site/config.php
+*.zip
