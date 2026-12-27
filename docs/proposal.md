@@ -2,11 +2,7 @@
 
 Software Engineering Workshop (2300119), assignment 1, part A
 
-Submitted by tomer, ID number 201273463
-
-Date: 28.12.2026
-
-## Links
+Submitted by tomer, ID number 201273463, on 28.12.2026
 
 - Live site: [RESULT: link to the live site]
 - Code repository: https://github.com/tomer-cs2019/ISEW-ciphers-club
@@ -15,57 +11,45 @@ Date: 28.12.2026
 
 A classical cipher is a rule for hiding a message by changing its letters by hand, with no computer needed. The best known is the Caesar cipher: every letter moves a fixed number of places down the alphabet. With a shift of 3, `HELLO` becomes `KHOOR`. People who enjoy these ciphers like to write a hidden message and challenge others to read it.
 
-Today such puzzles are passed around in chat groups and forum threads. That causes three problems. A puzzle is loose text, so it gets buried under newer messages and cannot be found by its cipher. The solver cannot check an answer without asking the author. And once somebody posts the solution in the same thread, the puzzle is spoiled for everyone who reads after them.
+Today such puzzles are passed around in chat groups and forum threads, and that causes three problems. A puzzle is loose text, so it gets buried under newer messages and cannot be found by its cipher. The solver cannot check an answer without asking the author. And once somebody posts the solution in the same thread, the puzzle is spoiled for everyone who reads after them.
 
-Cipher Club is a website that keeps these puzzles in one place. A member posts a puzzle through a form, the system saves it in a database, and any visitor can try to solve it and get an immediate reply.
+Cipher Club is a website that keeps these puzzles in one place. Goals of the finished system:
 
-Goals of the finished system:
-
-- A member posts a cipher puzzle through a form, and it is saved in the database.
+- A member posts a cipher puzzle through a form, and it is saved in a database.
 - All the puzzles appear in one table that can be filtered by cipher.
 - A visitor checks an answer on the puzzle itself and sees right away whether it is correct, without the answer being shown.
 - A puzzle can be edited or deleted after it was posted.
-- A cipher tool encrypts and decrypts text, so a member can prepare a puzzle and a visitor can test an idea.
-- A learning page explains each cipher to someone who has never met it.
-- Every page works on a phone and on a desktop screen.
+- A cipher tool and a learning page help a member prepare a puzzle and a newcomer understand the ciphers.
 
 ## The planned pages
 
-The site uses three classical ciphers:
+The site uses three classical ciphers. In **Caesar** every letter moves the same number of places, and the key is that number. In **Atbash** the alphabet is reversed, so A becomes Z and B becomes Y, and there is no key. **Vigenère** is a Caesar cipher whose shift changes from letter to letter: the key is a word, and each letter of the word gives the shift for one letter of the message.
 
-- **Caesar:** every letter moves the same number of places. The key is that number.
-- **Atbash:** the alphabet is reversed, so A becomes Z and B becomes Y. It has no key.
-- **Vigenère:** a Caesar cipher whose shift changes from letter to letter. The key is a word, and each letter of the word gives the shift for one letter of the message.
-
-The site has seven pages. Every page carries the same logo, the same menu and the same footer with the contact details.
+The site has seven pages. Every page carries the same logo, menu and footer with the contact details, and fits a phone and a desktop screen.
 
 | File | Menu name | What the page holds |
 |---|---|---|
-| `index.html` | Home | Logo, menu, main image, a short text on what the club is, the "try a cipher" form, contact details |
-| `puzzles.php` | Puzzles | A table of all the puzzles, a filter by cipher, a view of one puzzle with an answer check, a delete button |
-| `puzzle_form.php` | Post a puzzle | The form that adds a puzzle, and the same form filled in for editing one |
-| `cipher_tool.php` | Cipher tool | A form with a text, a cipher and a key, and the encrypted or decrypted result |
+| `index.html` | Home | Logo, menu, main image, a short text on what the club is, the "Try a cipher" form, contact details |
+| `puzzles.php` | Puzzles | A table of all the puzzles, a filter by cipher, a view of one puzzle with an answer check, edit and delete buttons |
+| `puzzle_form.php` | Post a puzzle | The form that adds a puzzle, and the same form filled in for editing one. Checked in JavaScript and again in PHP |
+| `cipher_tool.php` | Cipher tool | A form with a text, a cipher and a key. PHP encrypts or decrypts and shows the result, without the database |
 | `ciphers.html` | Learn | An explanation of each cipher: a list, a comparison table, a video, links to outside sites |
-| `contact.html` | Join | A "join the club" form that is sent by email |
-| `tomer.html` | About | My personal page |
+| `contact.html` | Join | A "join the club" form sent by email, with every type of form control taught in lecture 1 |
+| `tomer.html` | About | My personal page: title, profile picture, a short description, contact section |
 
-Two of these pages are built in this assignment: `index.html` and `tomer.html`. The other five are built for the final project. Until then their names appear in the menu of the home page as static links that lead nowhere.
+Two of these pages are built in this assignment: `index.html` and `tomer.html`. The other five are built for the final project. Until then their names are in the menu as static links that lead nowhere.
 
-**Home.** The "try a cipher" form has a text field, a shift number and an Encrypt button. A JavaScript function applies the Caesar shift and writes the result under the form, so a first-time visitor sees what a cipher does before reading anything.
+**Home (built).** The "Try a cipher" form has a text field, a shift number from 1 to 25 and an Encrypt button. A JavaScript function applies the Caesar shift and writes the result under the form, without loading the page again. Letters keep their case, and digits, spaces and punctuation are copied as they are. If the text field is empty, the page writes "Write a message first." in the same place. The browser itself refuses a shift outside 1 to 25.
 
-[RESULT: screenshot of the home page]
+<p dir="ltr" align="center"><img src="images/home_desktop.png" alt="The home page on a desktop screen" style="height: 88mm"> &nbsp; <img src="images/home_phone.png" alt="The home page on a phone" style="height: 88mm"></p>
 
-**Puzzles.** Each row of the table shows a puzzle's title, cipher, author and date. Opening a puzzle shows its encrypted text and its hint, with a field for the answer. The answer is checked in the page, without loading it again.
+*Figure 1:* the home page at 1200 pixels wide (left) and at 400 pixels wide (right), where the picture and the text stack and the menu wraps to two rows.
 
-**Post a puzzle.** The form is checked twice: in JavaScript before it is sent, and again in PHP before anything is saved. When it is opened from an existing puzzle, the fields come filled with that puzzle's values and saving updates the record instead of adding one.
+**About (built).** The contact section shows my email and GitHub address encrypted with a Caesar shift of 3, and says so on the page. The Decode button shifts them back and turns them into links, then switches itself off. The profile picture is a placeholder drawing for now.
 
-**Cipher tool.** This page works in PHP without the database. It can use all three ciphers, in both directions.
+<p dir="ltr" align="center"><img src="images/about_desktop.png" alt="The personal page on a desktop screen" style="height: 70mm"> &nbsp; <img src="images/about_phone.png" alt="The personal page on a phone" style="height: 70mm"></p>
 
-**Join.** The form collects the details of someone who wants to join and uses every type of form control taught in lecture 1.
-
-**About.** A title, a profile picture, a short description of me and a contact section. The contact details are shown encrypted with a Caesar shift, and a button decodes them in place.
-
-[RESULT: screenshot of the personal page]
+*Figure 2:* the personal page at 1200 pixels wide (left) and at 400 pixels wide (right), before Decode is pressed.
 
 ## Use cases
 
@@ -73,10 +57,7 @@ The system has no user accounts. A member is whoever posts a puzzle and signs it
 
 ### Use case 1: a member posts a new puzzle
 
-This is the use case that saves a new record to the database.
-
-- **Actor:** a member.
-- **Starting condition:** the member has a message already encrypted, for example with the cipher tool.
+This is the use case that saves a new record to the database. **Actor:** a member. **Starting condition:** the member has a message already encrypted, for example with the cipher tool.
 
 1. The member chooses "Post a puzzle" in the menu.
 2. The system shows an empty form: title, cipher, encrypted text, hint, answer and author name.
@@ -85,13 +66,13 @@ This is the use case that saves a new record to the database.
 5. The server checks the same fields again in PHP and saves the puzzle in the `puzzles` table.
 6. The system shows a success message and the puzzles table, with the new puzzle in it.
 
-- **Result:** the puzzle is in the database and stays in the table after the page is refreshed.
-- **What can go wrong:** a required field is empty, or the cipher is not one of the three. Nothing is saved. The form is shown again with what the member typed and a message that names the field to fix.
+**Result:** the puzzle is in the database and stays in the table after the page is refreshed.
+
+**What can go wrong:** a required field is empty, or the cipher is not one of the three. Nothing is saved. The form is shown again with what the member typed and a message that names the field to fix.
 
 ### Use case 2: a visitor finds a puzzle and checks an answer
 
-- **Actor:** a visitor.
-- **Starting condition:** the database holds at least one puzzle.
+**Actor:** a visitor. **Starting condition:** the database holds at least one puzzle.
 
 1. The visitor chooses "Puzzles" in the menu.
 2. The system shows the table of all the puzzles.
@@ -101,15 +82,13 @@ This is the use case that saves a new record to the database.
 6. The visitor types an answer and presses the check button.
 7. The page compares the answer with the puzzle's answer and writes beside the field whether it is correct, without loading the page again. A wrong answer can be tried again.
 
-- **Result:** the visitor knows whether the answer is right, and nobody else saw it.
-- **What can go wrong:** no puzzle matches the chosen cipher. The system shows a message that no puzzles were found, in place of an empty table.
+**Result:** the visitor knows whether the answer is right, and nobody else saw it.
+
+**What can go wrong:** no puzzle matches the chosen cipher. The system shows a message that no puzzles were found, in place of an empty table.
 
 ### Use case 3: a member edits or deletes a puzzle
 
-This use case changes or removes a record that is already in the database.
-
-- **Actor:** a member.
-- **Starting condition:** the puzzle the member wants to change is in the table.
+This use case changes or removes a record that is already in the database. **Actor:** a member. **Starting condition:** the puzzle to change is in the table.
 
 1. The member opens "Puzzles" and presses the edit button in the puzzle's row.
 2. The system shows the puzzle form with the puzzle's current values in the fields.
@@ -118,8 +97,9 @@ This use case changes or removes a record that is already in the database.
 5. The system shows the table with the updated puzzle.
 6. To delete instead, the member presses the delete button in the row. The system asks for confirmation, and only after a yes it removes the record and shows the table without it.
 
-- **Result:** the table shows the puzzle with its new values, or no longer shows it.
-- **What can go wrong:** the member clears a required field while editing. The record is not changed. The form is shown again with a message, as in use case 1.
+**Result:** the table shows the puzzle with its new values, or no longer shows it.
+
+**What can go wrong:** a required field is cleared while editing. As in use case 1, the record is not changed and the form returns with a message.
 
 ## The data the system keeps
 
@@ -142,7 +122,7 @@ The schedule covers the whole system, from this assignment to the final project.
 
 | Week | Dates | What is built | Done at the end of the week |
 |---|---|---|---|
-| 9 | 27.12.2026 to 2.1.2027 | This assignment: the proposal, `index.html`, `tomer.html`, `style.css`. After the hand-in, `ciphers.html` | Assignment 1 handed in on 28.12.2026. The home page and the personal page are live on the host |
+| 9 | 27.12.2026 to 2.1.2027 | This assignment: the proposal, `index.html`, `tomer.html`, `style.css`. After the hand-in, `ciphers.html` | Assignment 1 handed in on 28.12.2026, both pages live on the host |
 | 10 | 3.1.2027 to 9.1.2027 | The `puzzles` table and its SQL file. `puzzle_form.php` for adding. `puzzles.php` showing the table | Use case 1 works: a posted puzzle is in the table after a refresh |
 | 11 | 10.1.2027 to 16.1.2027 | In `puzzles.php`: the filter, the single puzzle view with the answer check, edit and delete. The PHP checks of the form | Use cases 2 and 3 work, and wrong input is refused with a message |
 | 12 | 17.1.2027 to 23.1.2027 | `cipher_tool.php` and `contact.html` | All seven pages exist and every menu link is active |
