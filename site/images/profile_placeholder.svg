@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" width="300" height="300">
   <!-- neutral figure: head and shoulders -->
-  <rect width="300" height="300" fill="#e6d9b8"/>
-  <circle cx="150" cy="115" r="55" fill="#1b2a41"/>
-  <path d="M 40 300 C 40 215 90 185 150 185 C 210 185 260 215 260 300 Z" fill="#1b2a41"/>
+  <rect width="300" height="300" fill="#2b3a5c"/>
+  <circle cx="150" cy="115" r="55" fill="#efe6cf"/>
+  <path d="M 40 300 C 40 215 90 185 150 185 C 210 185 260 215 260 300 Z" fill="#efe6cf"/>
 </svg>
