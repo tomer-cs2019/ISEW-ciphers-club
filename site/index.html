@@ -7,63 +7,101 @@
     <link rel="stylesheet" type="text/css" href="style.css">
     <script src="script.js"></script>
 </head>
-<body>
-    <header>
-        <img src="images/logo.svg" alt="Cipher Club logo: a cipher disk with the letter C">
-        <span id="site-name">Cipher Club</span>
-    </header>
-
-    <!-- The links with # lead to pages that are built in the final project -->
-    <nav>
-        <ul>
-            <li><a href="index.html" class="current">Home</a></li>
-            <li><a href="#">Puzzles</a></li>
-            <li><a href="#">Post a puzzle</a></li>
-            <li><a href="#">Cipher tool</a></li>
-            <li><a href="#">Learn</a></li>
-            <li><a href="#">Join</a></li>
-            <li><a href="tomer.html">About</a></li>
-        </ul>
-    </nav>
+<body onload="showAlphabet(); setTimeout(decryptTitle, 500);">
+    <div id="top-bar">
+        <header>
+            <img src="images/logo.svg" alt="Cipher Club logo">
+            <span id="site-name">Cipher Club</span>
+        </header>
+        <!-- The links with # lead to pages that are built in the final project -->
+        <nav>
+            <ul>
+                <li><a href="index.html" class="current">Home</a></li>
+                <li><a href="#">Puzzles</a></li>
+                <li><a href="#">Post a puzzle</a></li>
+                <li><a href="#">Cipher tool</a></li>
+                <li><a href="#">Learn</a></li>
+                <li><a href="#">Join</a></li>
+                <li><a href="about.html">About</a></li>
+            </ul>
+        </nav>
+    </div>
 
     <main>
+        <!-- The title starts encrypted, and decryptTitle in script.js decrypts it -->
+        <div id="title-block">
+            <h1 id="title-line" class="cipher-text">KLGH D PHVVDJH</h1>
+            <p>Solve one too.</p>
+        </div>
+
         <div class="row">
             <div class="col-5 col-m-6">
-                <figure>
-                    <img class="framed" src="images/cipher_disk.jpg" alt="A brass cipher disk: two rings of letters that turn against each other">
-                    <figcaption>A brass cipher disk. Photo: Hubert Berberich, public domain, from
-                        <a href="https://commons.wikimedia.org/wiki/File:CipherDisk2000.jpg">Wikimedia Commons</a>.</figcaption>
-                </figure>
+                <img class="round-frame" src="images/cipher_disk.jpg" alt="A brass cipher disk">
+                <p class="caption">A brass cipher disk. Photo: Hubert Berberich, public domain, from
+                    <a href="https://commons.wikimedia.org/wiki/File:CipherDisk2000.jpg" target="_blank">Wikimedia Commons</a>.</p>
             </div>
             <div class="col-7 col-m-6">
-                <h1>Hide a message. Solve a message.</h1>
+                <h2>A club for hidden messages</h2>
                 <p>A classical cipher hides a message by changing its letters by a rule, simple enough to do by hand.
-                    Cipher Club keeps puzzles made with three of them in one place: Caesar, Atbash and Vigenère.</p>
+                    Cipher Club collects puzzles made with three of them: Caesar, Atbash and Vigenère.</p>
                 <p>A member posts an encrypted message with a hint.
-                    A visitor picks a puzzle, tries an answer and sees right away whether it is correct.</p>
-                <p>The puzzle pages are still being built. Until then, try the Caesar cipher below.</p>
+                    You pick a puzzle, try an answer and see at once whether you cracked it.</p>
             </div>
         </div>
 
-        <section class="box">
+        <section class="card">
             <h2>Try a cipher</h2>
             <p>The Caesar cipher moves every letter the same number of places down the alphabet.
-                With a shift of 3, <span class="cipher-text">HELLO</span> becomes <span class="cipher-text">KHOOR</span>.</p>
-            <!-- return false keeps the page from loading again when the form is sent -->
-            <form onsubmit="encryptText(); return false;">
-                <label for="plain-text">Your message</label>
-                <input type="text" id="plain-text" placeholder="HELLO">
+                Pick a shift and watch the alphabet move.</p>
+            <div id="alphabet-strip">
+                <table>
+                    <tr>
+                        <th>plain</th>
+                        <td>A</td><td>B</td><td>C</td><td>D</td><td>E</td><td>F</td><td>G</td><td>H</td><td>I</td><td>J</td><td>K</td><td>L</td><td>M</td>
+                        <td>N</td><td>O</td><td>P</td><td>Q</td><td>R</td><td>S</td><td>T</td><td>U</td><td>V</td><td>W</td><td>X</td><td>Y</td><td>Z</td>
+                    </tr>
+                    <!-- showAlphabet in script.js fills this row -->
+                    <tr id="cipher-row"></tr>
+                </table>
+            </div>
+            <form>
+                <label for="message">Your message</label>
+                <input type="text" id="message" placeholder="HELLO">
                 <label for="shift">Shift (1 to 25)</label>
-                <input type="number" id="shift" min="1" max="25" value="3" required>
-                <button type="submit">Encrypt</button>
+                <input type="number" id="shift" min="1" max="25" value="3" oninput="showAlphabet()">
+                <br>
+                <input type="button" class="button" value="Encrypt" onclick="encryptMessage()">
+                <input type="button" class="button outlined" value="Decrypt" onclick="decryptMessage()">
             </form>
-            <p id="cipher-result" class="cipher-text"></p>
+            <p id="result" class="cipher-text"></p>
         </section>
+
+        <p id="coming">Coming with the full site:</p>
+        <div class="row">
+            <div class="col-m-4">
+                <div class="card small-card">
+                    <h3>Puzzles</h3>
+                    <p>Browse the club's puzzles and check your answer on the spot.</p>
+                </div>
+            </div>
+            <div class="col-m-4">
+                <div class="card small-card">
+                    <h3>Cipher tool</h3>
+                    <p>Encrypt and decrypt with all three ciphers.</p>
+                </div>
+            </div>
+            <div class="col-m-4">
+                <div class="card small-card">
+                    <h3>Learn</h3>
+                    <p>How each cipher works, and how to break it.</p>
+                </div>
+            </div>
+        </div>
     </main>
 
     <footer>
-        <p>Contact us: <a href="mailto:tomerm27@gmail.com">tomerm27@gmail.com</a></p>
-        <p>Code: <a href="https://github.com/tomer-cs2019/ISEW-ciphers-club">github.com/tomer-cs2019/ISEW-ciphers-club</a></p>
+        <span>Contact: <a href="mailto:tomerm27@gmail.com">tomerm27@gmail.com</a></span>
+        <span id="code-link">Code: <a href="https://github.com/tomer-cs2019/ISEW-ciphers-club" target="_blank">github.com/tomer-cs2019/ISEW-ciphers-club</a></span>
     </footer>
 </body>
 </html>

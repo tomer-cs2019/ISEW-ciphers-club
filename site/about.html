@@ -3,54 +3,56 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>About tomer - Cipher Club</title>
+    <title>About - Cipher Club</title>
     <link rel="stylesheet" type="text/css" href="style.css">
     <script src="script.js"></script>
 </head>
 <body>
-    <header>
-        <img src="images/logo.svg" alt="Cipher Club logo: a cipher disk with the letter C">
-        <span id="site-name">Cipher Club</span>
-    </header>
-
-    <!-- The links with # lead to pages that are built in the final project -->
-    <nav>
-        <ul>
-            <li><a href="index.html">Home</a></li>
-            <li><a href="#">Puzzles</a></li>
-            <li><a href="#">Post a puzzle</a></li>
-            <li><a href="#">Cipher tool</a></li>
-            <li><a href="#">Learn</a></li>
-            <li><a href="#">Join</a></li>
-            <li><a href="tomer.html" class="current">About</a></li>
-        </ul>
-    </nav>
+    <div id="top-bar">
+        <header>
+            <img src="images/logo.svg" alt="Cipher Club logo">
+            <span id="site-name">Cipher Club</span>
+        </header>
+        <!-- The links with # lead to pages that are built in the final project -->
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="#">Puzzles</a></li>
+                <li><a href="#">Post a puzzle</a></li>
+                <li><a href="#">Cipher tool</a></li>
+                <li><a href="#">Learn</a></li>
+                <li><a href="#">Join</a></li>
+                <li><a href="about.html" class="current">About</a></li>
+            </ul>
+        </nav>
+    </div>
 
     <main>
         <div class="row">
             <div class="col-5 col-m-6">
-                <img id="profile-picture" class="framed" src="images/profile_placeholder.svg" alt="Placeholder for tomer's profile picture">
+                <img id="profile-picture" class="round-frame" src="images/profile_placeholder.svg" alt="Profile picture">
             </div>
             <div class="col-7 col-m-6">
-                <h1>About tomer</h1>
+                <h1>About the builder</h1>
+                <p id="builder-name">Tomer Mahluf</p>
                 <p>I am a computer engineering student at Ruppin Academic Center, in the evening track.</p>
-                <p>I am building Cipher Club for the Software Engineering Workshop.</p>
+                <p>I am building Cipher Club as my project for the Software Engineering Workshop.</p>
             </div>
         </div>
 
-        <section class="box">
-            <h2>Contact me</h2>
-            <p>My details are hidden with a Caesar cipher, shift 3: every letter was moved 3 places down the alphabet.
-                Move the letters back by hand, or press the button.</p>
+        <section class="card">
+            <h2>Contact</h2>
+            <p>This is a club for ciphers, so my details are a small puzzle: a Caesar cipher with a shift of 3.
+                Shift the letters back by hand, or let the page do it.</p>
             <p>Email: <span id="email" class="cipher-text">wrphup27@jpdlo.frp</span></p>
             <p>GitHub: <span id="github" class="cipher-text">kwwsv://jlwkxe.frp/wrphu-fv2019</span></p>
-            <button type="button" id="decode-button" onclick="decodeContact()">Decode</button>
+            <input type="button" id="decode-button" class="button" value="Decode" onclick="decodeDetails()">
         </section>
     </main>
 
     <footer>
-        <p>Contact us: <a href="mailto:tomerm27@gmail.com">tomerm27@gmail.com</a></p>
-        <p>Code: <a href="https://github.com/tomer-cs2019/ISEW-ciphers-club">github.com/tomer-cs2019/ISEW-ciphers-club</a></p>
+        <span>Contact: <a href="mailto:tomerm27@gmail.com">tomerm27@gmail.com</a></span>
+        <span id="code-link">Code: <a href="https://github.com/tomer-cs2019/ISEW-ciphers-club" target="_blank">github.com/tomer-cs2019/ISEW-ciphers-club</a></span>
     </footer>
 </body>
 </html>
