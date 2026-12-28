@@ -1,6 +1,6 @@
 // The range of shifts the form accepts
-var MIN_SHIFT = 1;
-var MAX_SHIFT = 25;
+var minShift = 1;
+var maxShift = 25;
 
 // The title of the home page, startHome reads it from the page
 var titleText = "";
@@ -69,7 +69,7 @@ function readShift() {
         }
     }
     var shift = parseInt(shiftText);
-    if (shift < MIN_SHIFT || shift > MAX_SHIFT) {
+    if (shift < minShift || shift > maxShift) {
         return -1;
     }
     return shift;
