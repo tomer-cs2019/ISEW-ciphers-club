@@ -33,7 +33,7 @@ The site has seven pages. Every page is a full page with its own address and car
 | File | Menu name | What the page holds |
 |---|---|---|
 | `index.html` | Home | A title that decrypts itself, the main image, a short text on what the club is, the "Try a cipher" card, a preview of three coming pages |
-| `puzzles.php` | Puzzles | A table of all the puzzles, newest first, with a filter by cipher. Open shows one puzzle under the table. Check sends an answer to the server, which compares it and replies. Edit and Delete ask for the puzzle's passcode |
+| `puzzles.php` | Puzzles | A table of all the puzzles, newest first, with a filter by cipher. Open shows one puzzle under the table without loading the page again. Check sends the answer to the server as a form, and the page loads again with the reply beside the answer field. Edit and Delete ask for the puzzle's passcode |
 | `puzzle_form.php` | Post a puzzle | The form that adds a puzzle, and the same form filled in for editing one. Checked in JavaScript and again in PHP |
 | `cipher_tool.php` | Cipher tool | A form with a text, a cipher and a key, and two buttons, Encrypt and Decrypt. PHP computes the result and shows it, without the database |
 | `ciphers.html` | Learn | A section for each cipher with its steps as a list and a worked example, a table comparing the three, a video, links to outside pages |
@@ -81,9 +81,9 @@ This is the use case that saves a new record to the database. **Actor:** a visit
 2. The system shows the table of all the puzzles: title, cipher, author and date posted, newest first.
 3. The visitor picks a cipher in the filter, for example Caesar, and presses the filter button.
 4. The system shows only the puzzles of that cipher. The address is now `puzzles.php?cipher=caesar`.
-5. The visitor presses Open in a puzzle's row. The system shows the puzzle under the table without loading the page again: its encrypted text, its hint, an answer field and a Check button. The answer itself is not sent to the browser.
-6. The visitor types an answer and presses Check. The page sends the answer to the server.
-7. The server compares it in PHP with the saved answer, and the page shows "Correct!" or "Not yet. Try again." beside the field. A wrong answer can be tried again.
+5. The visitor presses Open in a puzzle's row. A JavaScript function shows the puzzle under the table without loading the page again: its encrypted text, its hint, an answer field and a Check button. The answer itself is not sent to the browser.
+6. The visitor types an answer and presses Check. The answer field and the button are a form, so the browser sends the answer to the server.
+7. The server compares it in PHP with the saved answer and sends the page again. The page loads with the same puzzle open and with "Correct!" or "Not yet. Try again." beside the field. A wrong answer can be tried again.
 
 **Result:** the visitor knows whether the answer is right. The saved answer was never part of a page sent to the browser, so it cannot be read in the page source.
 
@@ -94,11 +94,11 @@ This is the use case that saves a new record to the database. **Actor:** a visit
 This use case changes or removes a record that is already in the database. **Actor:** the author of a puzzle. **Starting condition:** the puzzle is in the table, and the author knows its passcode.
 
 1. The author opens "Puzzles" and presses Edit in the puzzle's row.
-2. The system shows the puzzle form with the puzzle's values in the fields and an empty passcode field.
+2. The system shows the puzzle form with the puzzle's values and an empty passcode field.
 3. The author changes a field, for example the hint, types the passcode and presses the save button.
-4. The server checks the fields as in use case 1 and compares the passcode that was typed with the saved one.
-5. The two match, so the server updates the record, and the system shows the table with the updated puzzle.
-6. To delete instead, the author presses Delete in the row. The system asks for the passcode and asks "Delete this puzzle?". Only after a yes and the right passcode it removes the record and shows the table without it.
+4. The server checks the fields as in use case 1 and compares the typed passcode with the saved one.
+5. The two match, so the server updates the record and the table shows the updated puzzle.
+6. To delete instead, the author presses Delete in the row. The system asks for the passcode and asks "Delete this puzzle?". It removes the record only after a yes and the right passcode, and then shows the table without it.
 
 **Result:** the table shows the puzzle with its new values, or no longer shows it.
 
