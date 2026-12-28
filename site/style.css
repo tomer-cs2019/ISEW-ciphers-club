@@ -102,13 +102,26 @@ main {
     padding: 15px;
 }
 
-/* Cipher text: every letter has the same width, long words may break */
-.cipher-text {
-    color: #5fe3a1;
+/* Cipher text, encrypted or decrypted: every letter has the same width, long words may break */
+.encrypted, .plain {
     font-family: "Courier New", monospace;
     font-weight: bold;
     letter-spacing: 2px;
     overflow-wrap: break-word;
+}
+.encrypted {
+    color: #5fe3a1;
+}
+.plain {
+    color: #efe6cf;
+}
+a.plain {
+    color: #d4a843;
+}
+
+/* Error messages */
+.error {
+    color: #ff8a70;
 }
 
 /* Title block of the home page */
@@ -182,22 +195,23 @@ main {
     color: #5fe3a1;
 }
 
-/* Form: labels above dark fields */
+/* Forms: labels above dark fields, each on its own line */
 label {
     display: block;
     margin-top: 10px;
 }
-#message, #shift {
+input[type="text"], input[type="number"] {
+    display: block;
     padding: 8px;
     background-color: #0e1524;
     color: #efe6cf;
     border: 1px solid #2b3a5c;
     font-size: 16px;
 }
-#message {
+input[type="text"] {
     width: 100%;
 }
-#shift {
+input[type="number"] {
     width: 80px;
 }
 

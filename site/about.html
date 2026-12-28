@@ -42,10 +42,11 @@
 
         <section class="card">
             <h2>Contact</h2>
-            <p>This is a club for ciphers, so my details are a small puzzle: a Caesar cipher with a shift of 3.
+            <p>This is a club for ciphers, so my details are a small puzzle: a Caesar cipher with a shift of <span id="details-shift">3</span>.
                 Shift the letters back by hand, or let the page do it.</p>
-            <p>Email: <span id="email" class="cipher-text">wrphup27@jpdlo.frp</span></p>
-            <p>GitHub: <span id="github" class="cipher-text">kwwsv://jlwkxe.frp/wrphu-fv2019</span></p>
+            <!-- decodeDetails in script.js decrypts the two links and gives them an address -->
+            <p>Email: <a id="email" class="encrypted">wrphup27@jpdlo.frp</a></p>
+            <p>GitHub: <a id="github" class="encrypted" target="_blank">kwwsv://jlwkxe.frp/wrphu-fv2019</a></p>
             <input type="button" id="decode-button" class="button" value="Decode" onclick="decodeDetails()">
         </section>
     </main>

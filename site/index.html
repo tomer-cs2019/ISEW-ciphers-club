@@ -7,7 +7,7 @@
     <link rel="stylesheet" type="text/css" href="style.css">
     <script src="script.js"></script>
 </head>
-<body onload="showAlphabet(); setTimeout(decryptTitle, 500);">
+<body onload="startHome()">
     <header>
         <a id="home-link" href="index.html">
             <img src="images/logo.svg" alt="Cipher Club logo">
@@ -28,9 +28,9 @@
     </header>
 
     <main>
-        <!-- The title starts encrypted, and decryptTitle in script.js decrypts it -->
+        <!-- startHome in script.js encrypts the title when the page opens, and decryptTitle decrypts it -->
         <div id="title-block">
-            <h1 id="title-line" class="cipher-text">KLGH D PHVVDJH</h1>
+            <h1 id="title-line" class="encrypted">HIDE A MESSAGE</h1>
             <p>Solve one too.</p>
         </div>
 
@@ -44,7 +44,7 @@
                 <h2>A club for hidden messages</h2>
                 <p>A classical cipher hides a message by changing its letters by a rule, simple enough to do by hand.
                     Cipher Club collects puzzles made with three of them: Caesar, Atbash and Vigenère.</p>
-                <p>A member posts an encrypted message with a hint.
+                <p>Anyone can post an encrypted message with a hint.
                     You pick a puzzle, try an answer and see at once whether you cracked it.</p>
             </div>
         </div>
@@ -60,8 +60,12 @@
                         <td>A</td><td>B</td><td>C</td><td>D</td><td>E</td><td>F</td><td>G</td><td>H</td><td>I</td><td>J</td><td>K</td><td>L</td><td>M</td>
                         <td>N</td><td>O</td><td>P</td><td>Q</td><td>R</td><td>S</td><td>T</td><td>U</td><td>V</td><td>W</td><td>X</td><td>Y</td><td>Z</td>
                     </tr>
-                    <!-- showAlphabet in script.js fills this row -->
-                    <tr id="cipher-row"></tr>
+                    <!-- Written for shift 3, showAlphabet in script.js changes the letters -->
+                    <tr id="cipher-row">
+                        <th>cipher</th>
+                        <td>D</td><td>E</td><td>F</td><td>G</td><td>H</td><td>I</td><td>J</td><td>K</td><td>L</td><td>M</td><td>N</td><td>O</td><td>P</td>
+                        <td>Q</td><td>R</td><td>S</td><td>T</td><td>U</td><td>V</td><td>W</td><td>X</td><td>Y</td><td>Z</td><td>A</td><td>B</td><td>C</td>
+                    </tr>
                 </table>
             </div>
             <form>
@@ -69,11 +73,10 @@
                 <input type="text" id="message" placeholder="HELLO">
                 <label for="shift">Shift (1 to 25)</label>
                 <input type="number" id="shift" min="1" max="25" value="3" oninput="showAlphabet()">
-                <br>
                 <input type="button" class="button" value="Encrypt" onclick="encryptMessage()">
                 <input type="button" class="button outlined" value="Decrypt" onclick="decryptMessage()">
             </form>
-            <p id="result" class="cipher-text"></p>
+            <p id="result"></p>
         </section>
 
         <p id="coming">Coming with the full site:</p>
