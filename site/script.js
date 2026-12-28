@@ -15,13 +15,6 @@ function caesarShift(text, shift) {
         else if (upper.indexOf(letter) != -1) {
             result += upper.charAt((upper.indexOf(letter) + shift + 26) % 26);
         }
-        // the result goes into innerHTML, which would read these two signs as HTML code
-        else if (letter == "<") {
-            result += "&lt;";
-        }
-        else if (letter == "&") {
-            result += "&amp;";
-        }
         else {
             result += letter;
         }
@@ -49,13 +42,40 @@ function decode(cipher, text, key) {
 
 // ---- Page functions, Home ----
 
-// Redraws the bottom row of the alphabet strip for the shift that is now in the field
-function showAlphabet() {
+// Returns the shift in the field as a number, or 0 when it is not a whole number from 1 to 25
+function readShift() {
     var shiftText = document.getElementById("shift").value;
     var shift = parseInt(shiftText);
     // parseInt turns 2.5 into 2, so a number that changed was not a whole number
-    // for a wrong shift, or an empty field while typing, the row stays as it was
     if (shift == shiftText && shift >= 1 && shift <= 25) {
+        return shift;
+    }
+    return 0;
+}
+
+// Prepares a text for innerHTML, which would read the signs < and & as HTML code
+function toHtmlText(text) {
+    var result = "";
+    for (var i = 0; i < text.length; i++) {
+        var letter = text.charAt(i);
+        if (letter == "<") {
+            result += "&lt;";
+        }
+        else if (letter == "&") {
+            result += "&amp;";
+        }
+        else {
+            result += letter;
+        }
+    }
+    return result;
+}
+
+// Redraws the bottom row of the alphabet strip for the shift that is now in the field
+function showAlphabet() {
+    var shift = readShift();
+    // for a wrong shift, or an empty field while typing, the row stays as it was
+    if (shift != 0) {
         var alphabet = encode("caesar", "ABCDEFGHIJKLMNOPQRSTUVWXYZ", shift);
         var cells = "<th>cipher</th>";
         for (var i = 0; i < alphabet.length; i++) {
@@ -65,42 +85,39 @@ function showAlphabet() {
     }
 }
 
-// Checks the two fields, then writes the encrypted message or an error under the form
-function encryptMessage() {
+// Checks the two fields, then writes the result or an error under the form
+// direction is "encrypt" or "decrypt"
+function showResult(direction) {
     var message = document.getElementById("message").value;
-    var shiftText = document.getElementById("shift").value;
-    var shift = parseInt(shiftText);
+    var shift = readShift();
     var result = document.getElementById("result");
-    result.style.color = "#ff8a70";
     if (message.trim() == "") {
+        result.style.color = "#ff8a70";
         result.innerHTML = "Write a message first.";
     }
-    else if (shift != shiftText || shift < 1 || shift > 25) {
+    else if (shift == 0) {
+        result.style.color = "#ff8a70";
         result.innerHTML = "The shift must be a number from 1 to 25.";
     }
-    else {
+    else if (direction == "encrypt") {
         result.style.color = "#5fe3a1";
-        result.innerHTML = encode("caesar", message, shift);
+        result.innerHTML = toHtmlText(encode("caesar", message, shift));
+    }
+    else {
+        // decrypted text is plain text, so it gets the colour of plain text
+        result.style.color = "#efe6cf";
+        result.innerHTML = toHtmlText(decode("caesar", message, shift));
     }
 }
 
-// The same as encryptMessage, in the other direction
+// The Encrypt button
+function encryptMessage() {
+    showResult("encrypt");
+}
+
+// The Decrypt button
 function decryptMessage() {
-    var message = document.getElementById("message").value;
-    var shiftText = document.getElementById("shift").value;
-    var shift = parseInt(shiftText);
-    var result = document.getElementById("result");
-    result.style.color = "#ff8a70";
-    if (message.trim() == "") {
-        result.innerHTML = "Write a message first.";
-    }
-    else if (shift != shiftText || shift < 1 || shift > 25) {
-        result.innerHTML = "The shift must be a number from 1 to 25.";
-    }
-    else {
-        result.style.color = "#5fe3a1";
-        result.innerHTML = decode("caesar", message, shift);
-    }
+    showResult("decrypt");
 }
 
 // One step of the title animation: shifts the title back by one place
