@@ -1,3 +1,5 @@
+// ---- Cipher functions: text in, text out. They never touch the page ----
+
 // Moves every letter of the text by shift places in the alphabet, a negative shift moves back
 // The case of a letter is kept, and anything that is not a letter is copied as it is
 function caesarShift(text, shift) {
@@ -13,7 +15,7 @@ function caesarShift(text, shift) {
         else if (upper.indexOf(letter) != -1) {
             result += upper.charAt((upper.indexOf(letter) + shift + 26) % 26);
         }
-        // innerHTML would read these two signs as HTML code, so they get their HTML names
+        // the result goes into innerHTML, which would read these two signs as HTML code
         else if (letter == "<") {
             result += "&lt;";
         }
@@ -27,27 +29,102 @@ function caesarShift(text, shift) {
     return result;
 }
 
-// Home page: encrypts the text of the form and writes the result under it
-function encryptText() {
-    var text = document.getElementById("plain-text").value;
-    var shift = Number(document.getElementById("shift").value);
-    var result = document.getElementById("cipher-result");
-    if (text.trim() == "") {
-        result.innerHTML = "Write a message first.";
+// ---- Generic functions: they pick the cipher function by its name ----
+
+// Encrypts the text with the chosen cipher
+function encode(cipher, text, key) {
+    if (cipher == "caesar") {
+        return caesarShift(text, key);
     }
-    else {
-        result.innerHTML = caesarShift(text, shift);
+    return text;
+}
+
+// Decrypts the text with the chosen cipher
+function decode(cipher, text, key) {
+    if (cipher == "caesar") {
+        return caesarShift(text, -key);
+    }
+    return text;
+}
+
+// ---- Page functions, Home ----
+
+// Redraws the bottom row of the alphabet strip for the shift that is now in the field
+function showAlphabet() {
+    var shiftText = document.getElementById("shift").value;
+    var shift = parseInt(shiftText);
+    // parseInt turns 2.5 into 2, so a number that changed was not a whole number
+    // for a wrong shift, or an empty field while typing, the row stays as it was
+    if (shift == shiftText && shift >= 1 && shift <= 25) {
+        var alphabet = encode("caesar", "ABCDEFGHIJKLMNOPQRSTUVWXYZ", shift);
+        var cells = "<th>cipher</th>";
+        for (var i = 0; i < alphabet.length; i++) {
+            cells += "<td>" + alphabet.charAt(i) + "</td>";
+        }
+        document.getElementById("cipher-row").innerHTML = cells;
     }
 }
 
-// Personal page: replaces the encrypted contact details with links that can be read
-function decodeContact() {
+// Checks the two fields, then writes the encrypted message or an error under the form
+function encryptMessage() {
+    var message = document.getElementById("message").value;
+    var shiftText = document.getElementById("shift").value;
+    var shift = parseInt(shiftText);
+    var result = document.getElementById("result");
+    result.style.color = "#ff8a70";
+    if (message.trim() == "") {
+        result.innerHTML = "Write a message first.";
+    }
+    else if (shift != shiftText || shift < 1 || shift > 25) {
+        result.innerHTML = "The shift must be a number from 1 to 25.";
+    }
+    else {
+        result.style.color = "#5fe3a1";
+        result.innerHTML = encode("caesar", message, shift);
+    }
+}
+
+// The same as encryptMessage, in the other direction
+function decryptMessage() {
+    var message = document.getElementById("message").value;
+    var shiftText = document.getElementById("shift").value;
+    var shift = parseInt(shiftText);
+    var result = document.getElementById("result");
+    result.style.color = "#ff8a70";
+    if (message.trim() == "") {
+        result.innerHTML = "Write a message first.";
+    }
+    else if (shift != shiftText || shift < 1 || shift > 25) {
+        result.innerHTML = "The shift must be a number from 1 to 25.";
+    }
+    else {
+        result.style.color = "#5fe3a1";
+        result.innerHTML = decode("caesar", message, shift);
+    }
+}
+
+// One step of the title animation: shifts the title back by one place
+// setTimeout runs the function again after 120 milliseconds, until the title can be read
+function decryptTitle() {
+    var title = document.getElementById("title-line");
+    title.innerHTML = decode("caesar", title.innerHTML, 1);
+    if (title.innerHTML != "HIDE A MESSAGE") {
+        setTimeout(decryptTitle, 120);
+    }
+}
+
+// ---- Page function, About ----
+
+// Replaces the encrypted contact details with links that can be read
+function decodeDetails() {
     var email = document.getElementById("email");
     var github = document.getElementById("github");
-    var emailText = caesarShift(email.innerHTML, -3);
-    var githubText = caesarShift(github.innerHTML, -3);
+    var button = document.getElementById("decode-button");
+    var emailText = decode("caesar", email.innerHTML, 3);
+    var githubText = decode("caesar", github.innerHTML, 3);
     email.innerHTML = "<a href='mailto:" + emailText + "'>" + emailText + "</a>";
-    github.innerHTML = "<a href='" + githubText + "'>" + githubText + "</a>";
-    // a second click would shift the details again
-    document.getElementById("decode-button").disabled = true;
+    github.innerHTML = "<a href='" + githubText + "' target='_blank'>" + githubText + "</a>";
+    // a second press would shift the details again
+    button.value = "Decoded";
+    button.disabled = true;
 }
