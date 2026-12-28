@@ -4,8 +4,8 @@ Software Engineering Workshop (2300119), assignment 1, part A
 
 Submitted by Tomer Mahluf, ID number 201273463, on 28.12.2026
 
-- Live site: [RESULT: link to the live site]
-- Personal page, `about.html` on the live site: [RESULT: link to the live site]
+- Live site: https://tomer-ruppin.byethost7.com/
+- Personal page, `about.html` on the live site: https://tomer-ruppin.byethost7.com/about.html
 - Code repository: https://github.com/tomer-cs2019/ISEW-ciphers-club
 
 ## Background and goals

@@ -6,7 +6,7 @@ The site has no accounts. Each puzzle is saved with a passcode chosen by its aut
 
 So far the home page and the About page are built, in HTML, CSS and JavaScript. The home page has a card that encrypts and decrypts a message with the Caesar cipher. The other five pages are planned for the final project and described in the proposal.
 
-Live site: [RESULT: link to the live site]
+Live site: https://tomer-ruppin.byethost7.com/
 
 ## Folders
 

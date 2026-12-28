@@ -4,8 +4,8 @@
 
 שם המגיש תומר מכלוף, מספר תעודת הזהות `201273463` והתאריך `28.12.2026`
 
-- האתר החי נמצא בכתובת `[RESULT: link to the live site]`
-- הדף האישי הוא הדף `about.html` באתר החי, בכתובת `[RESULT: link to the live site]`
+- האתר החי נמצא בכתובת `https://tomer-ruppin.byethost7.com/`
+- הדף האישי נמצא בכתובת `https://tomer-ruppin.byethost7.com/about.html`
 - מאגר הקוד נמצא בכתובת `https://github.com/tomer-cs2019/ISEW-ciphers-club`
 
 ## רקע ומטרות
