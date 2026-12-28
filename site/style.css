@@ -19,24 +19,27 @@ a {
     color: #d4a843;
 }
 
-/* Top bar: holds the header and the menu, with a brass line under it */
-#top-bar {
+/* Header: holds the logo, the site name and the menu, with a brass line under it */
+header {
     background: linear-gradient(to right, #18233a, #0e1524);
     border-bottom: 3px solid #d4a843;
 }
 
-/* Header: logo and site name. The logo turns a quarter turn under the mouse */
-header {
+/* Logo and site name: one link to Home. The logo turns a quarter turn under the mouse */
+#home-link {
+    float: left;
     height: 64px;
     padding: 8px 15px;
+    color: #efe6cf;
+    text-decoration: none;
 }
-header img {
+#home-link img {
     width: 48px;
     height: 48px;
     vertical-align: middle;
     transition: 0.5s;
 }
-header img:hover {
+#home-link img:hover {
     transform: rotate(90deg);
 }
 #site-name {
@@ -46,7 +49,10 @@ header img:hover {
     vertical-align: middle;
 }
 
-/* Menu: a second bar under the header, its items wrap when they do not fit */
+/* Menu: a second bar under the logo, its items wrap when they do not fit */
+nav {
+    clear: both;
+}
 nav ul {
     list-style-type: none;
     margin: 0;
@@ -69,13 +75,23 @@ nav a.current {
     color: #0e1524;
 }
 
+/* Menu items of pages that do not exist yet: dimmer, and nothing happens under the mouse */
+nav a.planned {
+    color: #efe6cf;
+    opacity: 0.55;
+    cursor: default;
+}
+nav a.planned:hover {
+    text-decoration: none;
+}
+
 /* Rows and columns: every column takes the full width on a phone */
 main {
     max-width: 1000px;
     margin: 0 auto;
     padding: 15px 0;
 }
-.row::after, #top-bar::after {
+.row::after, header::after {
     content: "";
     clear: both;
     display: table;
@@ -257,14 +273,12 @@ footer {
     }
 }
 
-/* Desktop: the menu moves into the header's bar, the text column is wider than the picture */
+/* Desktop: the menu moves up beside the logo, the text column is wider than the picture */
 @media only screen and (min-width: 900px) {
     .col-5 {width: 41.66%;}
     .col-7 {width: 58.33%;}
-    header {
-        float: left;
-    }
     nav {
+        clear: none;
         float: right;
     }
     nav a {
