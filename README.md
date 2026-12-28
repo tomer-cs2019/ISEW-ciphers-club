@@ -11,7 +11,7 @@ Live site: https://tomer-ruppin.byethost7.com/
 ## Folders
 
 - `site/`: the website, exactly as uploaded to the host. `index.html` is the home page and `about.html` is the About page, which is the builder's personal page. `style.css` and `script.js` are shared by both, and the pictures are in `site/images/`.
-- `docs/`: the project proposal in English (`proposal.md`) and in Hebrew (`proposal.he.md`), with its screenshots in `docs/images/`.
+- `docs/`: the project proposal, written in Hebrew (`proposal.he.md`), with its screenshots in `docs/images/`.
 
 ## Opening the site locally
 
