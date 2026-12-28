@@ -159,14 +159,35 @@ a.plain {
     font-size: 20px;
 }
 
-/* Cards: a panel with a brass edge on the left */
+/* Cards: a labelled file from an archive, in a brass double frame */
 .card {
     margin: 15px;
-    padding: 20px;
-    background-color: #18233a;
-    border: 1px solid #2b3a5c;
-    border-left: 4px solid #d4a843;
-    border-radius: 6px;
+    padding: 0 16px 16px 16px;
+    border: 3px double #d4a843;
+}
+
+/* Card label: the negative margin moves the heading up onto the frame, and its background hides the line behind it */
+.card h2, .card h3 {
+    display: inline-block;
+    margin: -12px 0 0 0;
+    padding: 0 10px;
+    background-color: #0e1524;
+    color: #d4a843;
+    font-family: "Courier New", monospace;
+    font-size: 14px;
+    line-height: 20px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    vertical-align: top;
+    white-space: nowrap;
+}
+
+/* The text after the label starts close under it */
+.card h2 + p {
+    margin-top: -10px;
+}
+.card h3 + p {
+    margin-top: -6px;
 }
 
 /* Alphabet strip: on a narrow screen it scrolls sideways inside the card */
@@ -208,6 +229,10 @@ input[type="text"], input[type="number"] {
     border: 1px solid #2b3a5c;
     font-size: 16px;
 }
+input[type="text"]:focus, input[type="number"]:focus {
+    border-color: #d4a843;
+    outline: none;
+}
 input[type="text"] {
     width: 100%;
 }
@@ -222,8 +247,11 @@ input[type="number"] {
     background-color: #d4a843;
     color: #0e1524;
     border: 2px solid #d4a843;
-    border-radius: 6px;
+    font-family: "Courier New", monospace;
     font-size: 16px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    text-transform: uppercase;
     cursor: pointer;
     transition: 0.2s;
 }
@@ -231,7 +259,7 @@ input[type="number"] {
     transform: scale(1.06);
 }
 .outlined, .button:disabled {
-    background-color: #18233a;
+    background-color: #0e1524;
     color: #d4a843;
 }
 .button:disabled {
@@ -246,17 +274,21 @@ input[type="number"] {
     font-size: 24px;
 }
 
-/* "What is coming" strip: three small cards */
+/* "What is coming" strip: three small cards in a lighter, dashed frame */
 #coming {
     margin: 10px 15px 0 15px;
     font-size: 14px;
 }
 .small-card {
     margin: 0;
+    border: 1px dashed #2b3a5c;
     font-size: 14px;
 }
+.small-card h3 {
+    color: #efe6cf;
+}
 .small-card p {
-    margin: 0;
+    margin-bottom: 0;
 }
 
 /* Footer: one line, a phone shows only the email */
@@ -276,7 +308,7 @@ footer {
     .col-m-4 {width: 33.33%;}
     .col-m-6 {width: 50%;}
     .small-card {
-        min-height: 190px;
+        min-height: 125px;
     }
     #title-line {
         font-size: 44px;
@@ -300,6 +332,6 @@ footer {
         padding: 20px 10px;
     }
     .small-card {
-        min-height: 130px;
+        min-height: 85px;
     }
 }
